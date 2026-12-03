@@ -7,7 +7,7 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="MIT License">
 </p>
 
-**Silverblue One** é um script de pós-instalação pessoal para [Fedora Atomic](https://fedoraproject.org/atomic-desktops/), compatível com as versões 42>44+.
+**Silverblue One** é um script de pós-instalação pessoal para [Fedora Atomic](https://fedoraproject.org/atomic-desktops/), compatível com as versões 42>45+.
 
 ## O que o script entrega
  
@@ -21,7 +21,8 @@
 - **Fontes Office**: compatível com OnlyOffice, LibreOffice e etc.
 - **Hatter**: tema de ícones com visual moderno e consistente sem perder o estilo original
 - **Desativa network wait-online**: acelera a inicialização do sistema
-- **Flatpak Flathub (lista pessoal)**: Migra Flatpak Fedora para Flathub
+- **Remove Fedora Flatpak**: transição para o Flathub e Flatpark
+- **Flathub e FlatPark remotes**: Migra os programas do Fedora para Flatpak do Flathub e FlatPark e instala mais apps da minha preferência pessoal
 
 ## Compatibilidade
 
@@ -88,10 +89,12 @@ Após concluir a execução do script, fazer os [meus ajustes](https://github.co
 
 - [MIT](https://github.com/diogopessoa/silverblue-one/blob/main/LICENSE)
 
-## Créditos
+## Referências 
 
 * [Fedora Atomic Desktops](https://fedoraproject.org/atomic-desktops/)
 * [Homebrew](https://brew.sh)
 * [Distrobox](https://distrobox.it)
 * [Hatter Icons Theme](https://github.com/Mibea/Hatter)
 * [Bootc](https://bootc.dev/)
+* [Flathub](https://flathub.org/)
+* [FlatPark](https://flatpark.org/)
