@@ -2,7 +2,7 @@
 
 # Descrição: Script pessoal de configuração do Fedora Silverblue
 # Author: Diogo Pessoa
-# Versão: v2.1.0 - bash+starship+fzf no lugar de zsh, helper de status genérico
+# Versão: v2.2.0 - Adicionado remoto FlatPark
 # GitHub: https://github.com/diogopessoa/silverblue-one/
 
 set -Eeuo pipefail
@@ -256,14 +256,15 @@ else
 fi
 
 # ============================================================
-# FLATHUB E PACOTES FLATPAK
+# FLATHUB, FLATPARK E PACOTES FLATPAK
 # ============================================================
-info "Iniciando migração Flatpak para o Flathub..."
+info "Iniciando configuração dos remotos Flatpak (Flathub & FlatPark)..."
 
 pkill -f gnome-software || true
 
 if flatpak config --system --set languages "pt" \
-    && flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo; then
+    && flatpak remote-add --if-not-exists --system flathub https://dl.flathub.org/repo/flathub.flatpakrepo \
+    && flatpak remote-add --if-not-exists --system flatpark https://dl.flatpark.org/flatpark.flatpakrepo; then
 
     if apps_fedora=$(flatpak list --system --columns=application,origin |
         awk '$2 ~ /^fedora(-testing)?$/ {print $1}'); then
@@ -366,7 +367,7 @@ if flatpak config --system --set languages "pt" \
         fi
 
         if [[ "$flatpak_cleanup_ok" == true ]]; then
-            step_ok flatpak "Flatpaks do Flathub sincronizados"
+            step_ok flatpak " (Flathub & FlatPark configurados)"
         else
             step_warn flatpak "Flatpaks instalados, mas uma ou mais etapas de limpeza falharam"
         fi
@@ -374,7 +375,7 @@ if flatpak config --system --set languages "pt" \
         step_fail flatpak "Falha ao instalar um ou mais Flatpaks"
     fi
 else
-    step_fail flatpak "Não foi possível configurar o Flathub"
+    step_fail flatpak "Não foi possível configurar os remotos Flathub e FlatPark"
 fi
 
 # ============================================================
@@ -393,7 +394,7 @@ echo -e " ${STATUS[network]} Network wait-online desativado"
 echo -e " ${STATUS[fonts]} Office Fonts"
 echo -e " ${STATUS[icons]} Hatter Icons Theme"
 echo -e " ${STATUS[rpm_manager]} Bootc Manager"
-echo -e " ${STATUS[flatpak]} Transição Flatpak Fedora para Flathub"
+echo -e " ${STATUS[flatpak]} Transição Flatpak Fedora para Flathub & FlatPark"
 echo ""
 echo -e "${BLUE}${BOLD}Tudo pronto! Reinicie o sistema para aplicar as mudanças.${NC}"
 read -rp "Pressione Enter para encerrar..."
