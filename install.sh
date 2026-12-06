@@ -2,7 +2,7 @@
 
 # Descrição: Script pessoal de configuração do Fedora Silverblue
 # Author: Diogo Pessoa
-# Versão: v2.2.0 - Adicionado remoto FlatPark
+# Versão: v2.3.0 - Micro migrado do Homebrew para Flatpak (Flathub)
 # GitHub: https://github.com/diogopessoa/silverblue-one/
 
 set -Eeuo pipefail
@@ -131,8 +131,8 @@ fi
 # ============================================================
 if [[ -x "$BREW_BIN" ]]; then
     info "Instalando Starship, fzf e utilitários via Homebrew..."
-    if brew install -y starship fzf micro btop fastfetch; then
-        step_ok brew_packages "Starship + fzf + Micro + Btop + fastfetch instalados"
+    if brew install -y starship fzf btop fastfetch; then
+        step_ok brew_packages "Starship + fzf + Btop + fastfetch instalados"
     else
         step_fail brew_packages "Falha ao instalar Starship, fzf ou utilitários"
     fi
@@ -157,10 +157,11 @@ shopt -s histappend
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND:-}"
 
 # ============================================================
-# ALIASES (DISTROBOX & SISTEMA)
+# ALIASES (DISTROBOX & FLATPAK)
 # ============================================================
 alias apt="distrobox enter ubuntu -- sudo apt"
 alias dnf="distrobox enter fedora -- sudo dnf"
+alias micro="flatpak run io.github.zyedidia.micro"
 
 # ============================================================
 # FZF (Ctrl+R histórico, Ctrl+T arquivos, Alt+C diretórios)
@@ -305,6 +306,7 @@ if flatpak config --system --set languages "pt" \
     io.github.kolunmi.Bazaar
     io.github.thetumultuousunicornofdarkness.cpu-x
     io.github.wartybix.Constrict
+    io.github.zyedidia.micro
     it.mijorus.collector
     it.mijorus.smile
     md.obsidian.Obsidian
@@ -367,7 +369,7 @@ if flatpak config --system --set languages "pt" \
         fi
 
         if [[ "$flatpak_cleanup_ok" == true ]]; then
-            step_ok flatpak " (Flathub & FlatPark configurados)"
+            step_ok flatpak "Flatpaks sincronizados (Flathub & FlatPark configurados)"
         else
             step_warn flatpak "Flatpaks instalados, mas uma ou mais etapas de limpeza falharam"
         fi
@@ -387,7 +389,7 @@ echo -e " ${STATUS[rpm]} Distrobox (rpm-ostree)${rpm_note}"
 echo -e " ${STATUS[brew]} Homebrew"
 echo -e " ${STATUS[brew_update]} Homebrew Auto-Update"
 echo -e " ${STATUS[distrobox_upgrade]} Distrobox Auto-Update"
-echo -e " ${STATUS[brew_packages]} Starship + fzf + Micro + Btop + fastfetch"
+echo -e " ${STATUS[brew_packages]} Starship + fzf + Btop + fastfetch"
 echo -e " ${STATUS[bashrc]} Configuração ~/.bashrc (histórico, aliases, fzf, starship)"
 echo -e " ${STATUS[brew_bash]} Integração Homebrew/Bash"
 echo -e " ${STATUS[network]} Network wait-online desativado"
