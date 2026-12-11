@@ -281,12 +281,11 @@ if flatpak config --system --set languages "pt" \
     fi
 
     lista_apps=(
+    ai.storyteller.pdfcraft
     app.zen_browser.zen
-    com.bitwarden.desktop
     com.brave.Browser
     com.github.Bleuzen.FFaudioConverter
     com.github.finefindus.eyedropper
-    com.github.jeromerobert.pdfarranger
     com.github.neithern.g4music
     com.github.tchx84.Flatseal
     com.github.tenderowl.frog
@@ -330,11 +329,9 @@ if flatpak config --system --set languages "pt" \
     org.gnome.Snapshot
     org.gnome.TextEditor
     org.gnome.World.PikaBackup
-    org.gnome.baobab
     org.gnome.clocks
     org.localsend.localsend_app
     org.onlyoffice.desktopeditors
-    org.pvermeer.WebAppHub
     org.telegram.desktop
     page.codeberg.libre_menu_editor.LibreMenuEditor
     page.tesk.Refine
