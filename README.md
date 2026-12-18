@@ -24,7 +24,6 @@
 - **Desativa network wait-online**: acelera a inicialização do sistema
 - **Remove Fedora Flatpak**: transição para o Flathub e FlatPark
 - **Flathub e FlatPark remotes**: migra os programas do Fedora para Flatpak do Flathub e FlatPark e instala mais apps da minha preferência pessoal
-- **Idempotente**: o bloco do `~/.bashrc` usa marcadores, então rodar o script de novo não duplica configurações
 
 ## Compatibilidade
 
