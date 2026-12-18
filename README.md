@@ -10,19 +10,21 @@
 **Silverblue One** é um script de pós-instalação pessoal para [Fedora Atomic](https://fedoraproject.org/atomic-desktops/), compatível com as versões 42>45+.
 
 ## O que o script entrega
- 
-- **Zsh Shell**: Linha de comando inteligente com auto-sugestão e auto-completar + histórico de comandos (seta para cima ↑ no teclado)
+
+- **Bash Shell**: terminal configurado com [Starship](https://starship.rs/) (prompt), [fzf](https://github.com/junegunn/fzf) (busca com `Ctrl+R`, `Ctrl+T` e `Alt+C`) e histórico de comandos compartilhado entre abas (seta para cima ↑ no teclado)
 - **Homebrew**: gerenciador de pacotes para programas CLI
-  - Instala com `brew`: Zsh + Starship + Micro + Btop + fastfetch
-- **Terminal**: integrado e configurado com **Bash** e **Zsh** e **brew**
+  - Instala com `brew`: Starship + fzf + Btop + fastfetch
+- **Terminal**: integrado e configurado com **Bash** e **Homebrew**; mantém as notificações de comandos concluídos do Ptyxis funcionando
 - **Bootc Manager**: CLI simples para gerenciar o sistema atômico com Bootc
-- **Distrobox**: contâiner para instalar e executar distribuições Linux via terminal
+- **Distrobox**: contêiner para instalar e executar distribuições Linux via terminal
 - **Alias Distrobox (APT & DNF)**: cria `alias` para executar `apt` (Ubuntu) e `dnf` (Fedora) via Distrobox
+- **Micro**: editor de texto de terminal, instalado via Flatpak (Flathub) com `alias micro`
 - **Fontes Office**: compatível com OnlyOffice, LibreOffice e etc.
 - **Hatter**: tema de ícones com visual moderno e consistente sem perder o estilo original
 - **Desativa network wait-online**: acelera a inicialização do sistema
-- **Remove Fedora Flatpak**: transição para o Flathub e Flatpark
-- **Flathub e FlatPark remotes**: Migra os programas do Fedora para Flatpak do Flathub e FlatPark e instala mais apps da minha preferência pessoal
+- **Remove Fedora Flatpak**: transição para o Flathub e FlatPark
+- **Flathub e FlatPark remotes**: migra os programas do Fedora para Flatpak do Flathub e FlatPark e instala mais apps da minha preferência pessoal
+- **Idempotente**: o bloco do `~/.bashrc` usa marcadores, então rodar o script de novo não duplica configurações
 
 ## Compatibilidade
 
