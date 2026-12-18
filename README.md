@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/diogopessoa/silverblue-one/blob/main/files/new_banner_silverblueone.png" alt="Silverblue One Banner" width="90%" style="border-radius: 8px;">
+  <img src="https://github.com/diogopessoa/silverblue-one/blob/main/files/banner-silverblueone.png" alt="Silverblue One Banner" width="90%" style="border-radius: 8px;">
 </p>
 
 <p align="center">
