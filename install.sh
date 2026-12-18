@@ -2,7 +2,7 @@
 
 # Descrição: Script pessoal de configuração do Fedora Silverblue
 # Author: Diogo Pessoa
-# Versão: v2.3.0 - Micro migrado do Homebrew para Flatpak (Flathub)
+# Versão: v2.4.0 - Apenas bash (bashrc idempotente, sem zsh)
 # GitHub: https://github.com/diogopessoa/silverblue-one/
 
 set -Eeuo pipefail
@@ -145,33 +145,39 @@ fi
 # ============================================================
 info "Configurando o arquivo ~/.bashrc..."
 
-if cat << 'EOF' >> "$HOME/.bashrc"
+BASHRC="$HOME/.bashrc"
+touch "$BASHRC"
+cp -n "$BASHRC" "$BASHRC.bak" 2>/dev/null || true
 
-# ============================================================
-# HISTÓRICO DE COMANDOS (compartilhado entre sessões)
-# ============================================================
+# Remove o bloco anterior gerenciado por este script (evita duplicação)
+sed -i '/^# >>> configuracao-silverblue >>>$/,/^# <<< configuracao-silverblue <<<$/d' "$BASHRC"
+
+if cat << 'EOF' >> "$BASHRC"
+
+# >>> configuracao-silverblue >>>
+# Histórico de comandos (compartilhado entre sessões)
 HISTSIZE=10000
 HISTFILESIZE=20000
 HISTCONTROL=ignoredups:erasedups
 shopt -s histappend
-PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND:-}"
+PROMPT_COMMAND="history -a; history -c; history -r${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 
-# ============================================================
-# ALIASES (DISTROBOX & FLATPAK)
-# ============================================================
+# Aliases (Distrobox e Flatpak)
 alias apt="distrobox enter ubuntu -- sudo apt"
 alias dnf="distrobox enter fedora -- sudo dnf"
 alias micro="flatpak run io.github.zyedidia.micro"
 
-# ============================================================
+# Homebrew
+if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
+    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi
+
 # FZF (Ctrl+R histórico, Ctrl+T arquivos, Alt+C diretórios)
-# ============================================================
 command -v fzf >/dev/null 2>&1 && eval "$(fzf --bash)"
 
-# ============================================================
-# STARSHIP PROMPT
-# ============================================================
+# Starship: deixe por último
 command -v starship >/dev/null 2>&1 && eval "$(starship init bash)"
+# <<< configuracao-silverblue <<<
 EOF
 then
     step_ok bashrc "Arquivo ~/.bashrc configurado"
