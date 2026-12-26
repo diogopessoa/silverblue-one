@@ -2,7 +2,7 @@
 
 # Descrição: Script pessoal de configuração do Fedora Silverblue
 # Author: Diogo Pessoa
-# Versão: v2.4.0 - Apenas bash (bashrc idempotente, sem zsh)
+# Versão: v2.5.0 - adicionado Blick (imagens e vídeo), Cine (reprodutor de vídeo)
 # GitHub: https://github.com/diogopessoa/silverblue-one/
 
 set -Eeuo pipefail
@@ -288,7 +288,6 @@ if flatpak config --system --set languages "pt" \
 
     lista_apps=(
     ai.storyteller.pdfcraft
-    app.zen_browser.zen
     com.brave.Browser
     com.github.Bleuzen.FFaudioConverter
     com.github.finefindus.eyedropper
@@ -298,17 +297,17 @@ if flatpak config --system --set languages "pt" \
     com.github.wwmm.easyeffects
     com.github.zocker_160.SyncThingy
     com.mattjakeman.ExtensionManager
-    com.obsproject.Studio
     com.protonvpn.www
     com.ranfdev.DistroShelf
     com.rustdesk.RustDesk
-    com.valvesoftware.Steam
     de.haeckerfelix.Fragments
     fr.handbrake.ghb
     io.ente.auth
+    io.github.diegopvlk.Cine
     io.github.flattool.Ignition
     io.github.flattool.Warehouse
     io.github.kolunmi.Bazaar
+    io.github.Replexo.Blick
     io.github.thetumultuousunicornofdarkness.cpu-x
     io.github.wartybix.Constrict
     io.github.zyedidia.micro
@@ -328,13 +327,9 @@ if flatpak config --system --set languages "pt" \
     org.gnome.FileRoller
     org.gnome.font-viewer
     org.gnome.Logs
-    org.gnome.Loupe
-    org.gnome.Shotwell
-    org.gnome.Showtime
     org.gnome.SimpleScan
     org.gnome.Snapshot
     org.gnome.TextEditor
-    org.gnome.World.PikaBackup
     org.gnome.clocks
     org.localsend.localsend_app
     org.onlyoffice.desktopeditors
